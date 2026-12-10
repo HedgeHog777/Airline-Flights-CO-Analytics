@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "airline-flights-co2-analyzer"
 version = "0.1.0"
-description = "OOP airline flight and estimated CO2 analytics"
+description = "Notebook-first OOP airline flight and estimated CO2 analytics"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
@@ -13,10 +13,11 @@ authors = [{name = "Project contributors"}]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
-
-[project.scripts]
-airline-analyzer = "airline_analyzer.cli:main"
+dev = [
+    "pytest>=8.0",
+    "jupyterlab>=4.0",
+    "ipykernel>=6.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
