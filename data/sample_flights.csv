@@ -1,0 +1,7 @@
+flight_no,type,origin,destination,date,distance_km,load,delay_min
+FL101,domestic,KBP,LWO,2026-07-01,470,142,12
+FL202,international,KBP,MUC,2026-07-01,1430,168,0
+CG303,cargo,KBP,FRA,2026-07-02,1520,38.5,45
+CG306,cargo,FRA,KBP,2026-07-04,1520,41.0,-10
+FL107,domestic,LWO,ODS,2026-07-05,640,126,18
+FL208,international,MUC,KBP,2026-07-06,1430,205,72
