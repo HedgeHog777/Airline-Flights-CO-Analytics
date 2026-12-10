@@ -99,7 +99,7 @@ FL202,international,KBP,MUC,2026-07-01,1430,168,0
 CG303,cargo,KBP,FRA,2026-07-02,1520,38.5,45
 ```
 
-The sample dataset is available at `data/sample_flights.csv`.
+Two datasets are provided under `data/raw/`:\n\n- `sample_flights.csv` — the six-row sample from the assignment, including the two intentionally invalid records used to demonstrate validation.\n- `flights_demo.csv` — 150 valid, synthetic records for a broader analysis demonstration. These are generated educational data, not real airline operational statistics.
 
 ## Running tests
 
