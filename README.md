@@ -1,58 +1,94 @@
 # Airline Flights & CO₂ Analyzer
 
-An object-oriented Python application for analyzing airline flight data, estimating CO₂ emissions, and evaluating flight punctuality.
+An object-oriented Python project for analyzing airline flight data, estimating CO₂ emissions, and evaluating flight punctuality. The project is designed to be explored and demonstrated in **Jupyter Notebook**.
 
-## Overview
+## Project overview
 
-The project processes airline flight records stored in CSV files and provides analytical insights into flight operations and estimated carbon emissions.
-
-It covers three flight categories:
+The analyzer processes flight records stored in CSV files. It supports three flight categories:
 
 - **Domestic flights** — passenger transportation within a country.
 - **International flights** — passenger transportation between countries.
 - **Cargo flights** — freight transportation.
 
-Each flight type has its own emission calculation model, capacity constraints, and punctuality criteria.
+Each category has its own class, capacity limit, emission factor, and punctuality rule.
 
-## Key Features
+## Assignment rules
 
-- Object-oriented domain model with inheritance and polymorphism.
-- CSV data loading and validation.
-- Support for domestic, international, and cargo flights.
-- Flight-specific CO₂ emission calculations.
-- Flight punctuality evaluation.
-- Statistical analysis of airline operations.
-- Graphical user interface.
-- Unit testing.
+| Flight type | Maximum load | CO₂ factor | Considered on time |
+|---|---:|---:|---:|
+| Domestic | 180 passengers | 0.15 kg / passenger-km | Delay ≤ 15 min |
+| International | 220 passengers | 0.11 kg / passenger-km | Delay ≤ 15 min |
+| Cargo | 100 tonnes | 0.60 kg / tonne-km | Delay ≤ 60 min |
 
-## Statistical Analysis
+These simplified coefficients and thresholds come from the assignment. They are intended for educational calculations, not as verified real-world aircraft emission measurements.
 
-The application is designed to calculate:
+## Implemented functionality
 
-1. Total CO₂ emissions by flight type.
-2. CO₂ emissions per passenger on passenger routes.
-3. On-time performance rate by flight type.
-4. Busiest airport based on departures and arrivals.
-5. Average flight delay by route.
-6. Additional custom operational or environmental statistic.
+- Object-oriented flight model using an abstract base class, inheritance, and polymorphism.
+- Factory pattern for creating flight objects from CSV records.
+- CSV loading and input validation.
+- Flight-specific CO₂ calculations and punctuality checks.
+- Required operational and environmental statistics:
+  1. Total CO₂ emissions by flight type.
+  2. CO₂ emissions per passenger on passenger routes.
+  3. On-time rate by flight type.
+  4. Busiest airport by total arrivals and departures.
+  5. Average delay by route.
+  6. Average load factor as an additional statistic.
+- Unit tests for flight models, CSV loading, and analytics.
 
-## Technology Stack
+## Project structure
 
-- **Language:** Python
-- **Data format:** CSV
-- **GUI:** To be specified
-- **Testing:** Python unittest / pytest
-- **Version control:** Git
+```text
+.
+├── data/
+│   └── sample_flights.csv
+├── notebooks/
+│   └── airline_analysis.ipynb
+├── src/
+│   └── airline_analyzer/
+│       ├── models/
+│       │   ├── base.py
+│       │   ├── flights.py
+│       │   └── factory.py
+│       ├── data/
+│       │   └── loader.py
+│       └── statistics/
+│           └── analytics.py
+└── tests/
+    ├── test_flights.py
+    └── test_loader_and_analytics.py
+```
 
-## Project Structure
+## Getting started
 
-The project is organized into separate modules for domain models, data processing, statistics, graphical interface, and testing.
+Python 3.10 or newer is required.
 
-## Data Format
+1. Clone the repository and open its directory.
+2. Create and activate a virtual environment.
+3. Install the project and development dependencies:
 
-Input data is provided in CSV format with the following fields:
+```bash
+python -m pip install -e ".[dev]"
+```
 
-`flight_no,type,origin,destination,date,distance_km,load,delay_min`
+4. Start JupyterLab:
+
+```bash
+jupyter lab
+```
+
+5. Open `notebooks/airline_analysis.ipynb` and run the cells from top to bottom.
+
+The notebook is the main entry point for demonstration and analysis. The implementation remains in reusable Python modules under `src/`.
+
+## CSV format
+
+The input file must contain these columns:
+
+```text
+flight_no,type,origin,destination,date,distance_km,load,delay_min
+```
 
 Example:
 
@@ -63,24 +99,16 @@ FL202,international,KBP,MUC,2026-07-01,1430,168,0
 CG303,cargo,KBP,FRA,2026-07-02,1520,38.5,45
 ```
 
-## Emission Model
+The sample dataset is available at `data/sample_flights.csv`.
 
-The application uses simplified emission coefficients defined by the assignment:
+## Running tests
 
-| Flight type | CO₂ emission factor |
-|---|---:|
-| Domestic | 0.15 kg per passenger-km |
-| International | 0.11 kg per passenger-km |
-| Cargo | 0.60 kg per tonne-km |
+From the repository root:
 
-These coefficients are used for educational calculations and should not be interpreted as verified real-world aircraft emission measurements.
-
-## Project Status
-
-**In development.**
-
-Features and documentation will be updated as the project progresses.
+```bash
+pytest
+```
 
 ## License
 
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
